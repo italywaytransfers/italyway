@@ -58,6 +58,52 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  /**
+   * Two retired blog posts, pointed at the pages that replaced them.
+   *
+   * Both were withdrawn because they cannibalised commercial pages: the
+   * Santa Lucia / Mestre post covered what the Venice station page now
+   * covers, and the Milan airport post covered the choice the Milan hub puts
+   * in its own hero. Withdrawing them was right; doing it as a 404 was not,
+   * because the two of them were the pages actually earning impressions on a
+   * three-week-old domain, and a 404 discards that signal instead of passing
+   * it on.
+   *
+   * Both languages, because both had published Italian slugs.
+   *
+   * `permanent: true` emits 308, not 301. Google documents 301 and 308 as
+   * equivalent permanent redirects and consolidates signals across either.
+   *
+   * These live here rather than in `proxy.ts` on purpose. That file's matcher
+   * already covers `/blog/:slug`, so a redirect would work there too, but its
+   * own comments are explicit that its request-time logic is the one place in
+   * the project where a careless edit could expose CRM data. A declarative
+   * redirect has no business in it.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/blog/venice-santa-lucia-or-mestre",
+        destination: "/destinations/venice/train-station-transfers",
+        permanent: true,
+      },
+      {
+        source: "/it/blog/venezia-santa-lucia-o-mestre",
+        destination: "/it/destinazioni/venezia/transfer-stazioni",
+        permanent: true,
+      },
+      {
+        source: "/blog/which-milan-airport-am-i-flying-into",
+        destination: "/destinations/milan",
+        permanent: true,
+      },
+      {
+        source: "/it/blog/quale-aeroporto-di-milano",
+        destination: "/it/destinazioni/milano",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
