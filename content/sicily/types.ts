@@ -79,6 +79,28 @@ export type SourcedDistance = {
   source: string;
 };
 
+/**
+ * One sourced journey time.
+ *
+ * Separate from `SourcedDistance` because a journey time needs two figures
+ * and two different kinds of caveat: a distance is a property of the road,
+ * while a time is a property of the road plus the traffic on it. Both carry
+ * their attribution in the same field so it cannot be dropped, for the same
+ * reason the distance type does.
+ *
+ * `time` is always written as a range or an approximation. The sources for
+ * Sicilian driving times disagree with one another by ten minutes or more on
+ * the same leg, and a single confident figure would be inventing precision
+ * none of them support.
+ */
+export type SourcedJourney = {
+  between: string;
+  time: string;
+  /** The road distance, where one can be attributed. */
+  distance: string;
+  source: string;
+};
+
 /** A way of travelling that is not a private transfer. */
 export type AlternativeMode = {
   mode: string;
@@ -209,6 +231,17 @@ export type SicilyDestination = {
   };
   /** Where a car can legally stop. The question that decides the last 200 m. */
   kerb: { heading: string; lead: string; items: Titled[] };
+  /**
+   * Journey times, each attributed. Optional, and absent on pages where no
+   * leg could be sourced — an empty section is worse than no section.
+   */
+  journey?: {
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    rows: SourcedJourney[];
+    footnote: string;
+  };
   /** What people are here for. Optional: not every page needs it. */
   going?: { heading: string; lead: string; items: Draw[] };
   /** Ferry connections. Only where they genuinely exist. */

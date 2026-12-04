@@ -20,9 +20,12 @@ import type { RoutePage } from "@/content/page-types";
  * source behind it: Fontanarossa's 4.3 km, operator, passenger figure and
  * three terminals; Falcone Borsellino at Cinisi, about 35 km from Palermo;
  * Taormina's 250 m and restricted centre; Ortigia's two bridges and changing
- * access rules; Cefalù's 70 km from Palermo by its own entry. As on every
- * Sicily page: no journey times, no road distances beyond those, no prices,
- * no vehicle or fleet claims, no availability promises.
+ * access rules; Cefalù's 70 km from Palermo by its own entry. No prices and
+ * no availability promises. Journey times appear on the Catania→Taormina
+ * route only, as a range with the disagreement between the route planners
+ * stated; the other routes here still carry none, because none could be
+ * attributed. Vehicle capacities come from `content/fleet.ts` where a page
+ * states them, and are not asserted about any individual journey.
  *
  * ── Leading modules, so the three are not one page three times ───────────
  *   Taormina  two columns — the town above vs the coast below, because the
@@ -50,7 +53,7 @@ const ctaTaorminaEn: RoutePage = {
     lead: "The most requested journey out of Fontanarossa, and one where the drive is the easy part. Taormina sits about 250 metres above the sea with a restricted centre, and a great many properties sold under its name are down on the shore. Which of the two you are going to decides how the journey ends.",
     primaryCta: "Request a quote",
     secondaryCta: "About Catania Airport",
-    note: "We arrange these transfers with licensed local transfer companies and drivers; we do not own vehicles or employ the drivers directly. No price, journey time or road distance appears here: the operator confirms the routing, and the price comes to you in writing before anything is confirmed.",
+    note: "We arrange these transfers with licensed local transfer companies and drivers; we do not own vehicles or employ the drivers directly. No price appears here, and the journey time below is a range from route planners that disagree rather than a guarantee: the operator confirms the routing, and the price comes to you in writing before anything is confirmed.",
     photo: "taormina-teatro-greco",
   },
   lead: {
@@ -206,7 +209,7 @@ const ctaTaorminaEn: RoutePage = {
     items: [
       {
         question: "How long does the transfer from Catania Airport to Taormina take?",
-        answer: "We do not publish a journey time. The figures in circulation come from route planners that disagree with one another, and the coast road in August is not the coast road in March. The operator confirms the routing when we quote, based on your date and time.",
+        answer: "Roughly 45 minutes to an hour in ordinary conditions. It is a range rather than a single figure because the route planners disagree with each other about the distance as well as the time, putting it between about 56 and 68 km, and because the coast road in August is not the coast road in March. The figure also stops at the edge of Taormina: whether the car can continue to your door depends on the property, and where it cannot there is a walk on the end. The operator confirms the routing when we quote, based on your date and time.",
       },
       {
         question: "Can the car take me to my hotel door in Taormina?",
@@ -255,7 +258,7 @@ const ctaTaorminaIt: RoutePage = {
     lead: "Il tragitto più richiesto da Fontanarossa, e uno in cui la strada è la parte facile. Taormina è a circa 250 metri sul mare con un centro a traffico limitato, e moltissime strutture vendute con il suo nome si trovano giù sulla costa. Quale delle due sia la vostra decide come finisce il viaggio.",
     primaryCta: "Richiedi un preventivo",
     secondaryCta: "Sull'aeroporto di Catania",
-    note: "Organizziamo questi transfer con aziende e autisti locali autorizzati; non possediamo veicoli e non impieghiamo direttamente gli autisti. Qui non compaiono prezzi, tempi di percorrenza o distanze stradali: l'operatore conferma il percorso, e il prezzo vi arriva per iscritto prima che qualsiasi cosa sia confermata.",
+    note: "Organizziamo questi transfer con aziende e autisti locali autorizzati; non possediamo veicoli e non impieghiamo direttamente gli autisti. Qui non compaiono prezzi, e il tempo di percorrenza indicato sotto è un intervallo ricavato da calcolatori che non concordano, non una garanzia: l'operatore conferma il percorso, e il prezzo vi arriva per iscritto prima che qualsiasi cosa sia confermata.",
     photo: "taormina-teatro-greco",
   },
   lead: {
@@ -411,7 +414,7 @@ const ctaTaorminaIt: RoutePage = {
     items: [
       {
         question: "Quanto dura il transfer dall'aeroporto di Catania a Taormina?",
-        answer: "Non pubblichiamo un tempo di percorrenza. I dati in circolazione vengono da calcolatori di percorso che non concordano tra loro, e la strada costiera ad agosto non è quella di marzo. L'operatore conferma il percorso quando prepariamo il preventivo, in base a data e ora.",
+        answer: "Circa 45 minuti–un'ora in condizioni ordinarie. È un intervallo e non una cifra secca perché i calcolatori di percorso non concordano fra loro né sulla distanza né sui tempi, e collocano il tragitto fra i 56 e i 68 km circa; inoltre la strada costiera ad agosto non è quella di marzo. Il dato si ferma comunque ai margini di Taormina: se l'auto possa proseguire fino al vostro portone dipende dalla struttura, e dove non può resta un tratto a piedi. L'operatore conferma il percorso quando prepariamo il preventivo, in base a data e ora.",
       },
       {
         question: "L'auto può portarmi fino alla porta dell'hotel a Taormina?",

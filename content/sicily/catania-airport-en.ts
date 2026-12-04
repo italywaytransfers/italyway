@@ -114,7 +114,7 @@ export const cataniaAirportEn: SicilyAirportPage = {
         note: "The regional page, for how the island fits together and which airport suits which corner.",
       },
     ],
-    footnote: "We publish no journey times and no road distances for any of these beyond the airport's own 4.3 km to Catania. The figures in circulation come from route planners that disagree with one another, and the coast road in August is not the coast road in March. The operator confirms the routing when we quote.",
+    footnote: "The only road distance here is the airport's own 4.3 km to Catania. Of the journeys above, Taormina is the one with a published time — roughly 45 minutes to an hour, given as a range on its own page and on the route page because the planners disagree about the distance as well as the time. For the rest we publish nothing: the figures in circulation come from route planners that contradict one another, and the coast road in August is not the coast road in March. The operator confirms the routing when we quote.",
   },
 
   ports: {

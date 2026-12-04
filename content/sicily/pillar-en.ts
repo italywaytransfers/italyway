@@ -226,7 +226,7 @@ export const sicilyPillarEn: SicilyPillar = {
         source: "The airport's own entry, which gives 2.3 NM",
       },
     ],
-    footnote: "Those four are the figures we can attribute, so they are the only ones here. Every destination page in this cluster carries its own distances with its own sources, and all of them are written as approximations, because Sicilian road distances differ between route planners depending on the route taken and the season driven. We confirm the actual routing when we quote. We do not publish journey times at all: a coast road in August and the same road in March are not the same road.",
+    footnote: "Those four are the figures we can attribute, so they are the only ones here. Every destination page in this cluster carries its own distances with its own sources, and all of them are written as approximations, because Sicilian road distances differ between route planners depending on the route taken and the season driven. We confirm the actual routing when we quote. Journey times appear on only a few pages in this cluster, always as a range and always with the disagreement between the sources stated, because a coast road in August and the same road in March are not the same road; where no time could be attributed, none is given.",
   },
 
   alternatives: {

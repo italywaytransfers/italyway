@@ -55,7 +55,7 @@ const outEn: RoutePage = {
     lead: "Disembarkation is a crowd problem rather than a clock problem. A whole ship wants to leave at the same moment, from a port with a temporary terminal and, by the tourism authority's own account, a limited supply of taxis.",
     primaryCta: "Request a quotation",
     secondaryCta: "About the terminal",
-    note: "No price, journey time or distance appears here. Two official publishers give different distances between the port and the city, so this site publishes neither and shows both on the terminal page instead.",
+    note: "No price, driving time or distance appears here. Two official publishers give different distances between the port and the city, so this site publishes neither and shows both on the terminal page instead, alongside the only durations anybody publishes for the journey — a third party's seasonal shuttle timetable.",
   },
   lead: {
     id: "arriving",
@@ -183,7 +183,7 @@ const outEn: RoutePage = {
       {
         question: "How long does it take?",
         answer:
-          "No duration is quoted. The two official publishers do not even agree on the distance — 13 km against about 15 km — so a journey time derived from either would rest on a figure that is itself disputed.",
+          "No driving duration is quoted. The two official publishers do not even agree on the distance — 13 km against about 15 km — so a journey time derived from either would rest on a figure that is itself disputed. The only published durations for this journey belong to the regional tourism body's seasonal shuttle, which gives about 30 minutes to the city and to the station; the terminal page shows them for what they are, which is a scheduled coach making several stops rather than a car leaving the pier.",
       },
       {
         question: "Where will the driver be waiting?",

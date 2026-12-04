@@ -122,6 +122,25 @@ export type BlqAirport = PageChrome & {
 
 /* ── Ravenna: a short hub whose point is that the port is elsewhere ───── */
 
+/**
+ * One journey time, with its attribution.
+ *
+ * Deliberately NOT imported from the Sicily cluster, which has a type of the
+ * same shape. The two clusters have no reason to move together, and the
+ * Romagna legs carry a caveat Sicily's do not: the only published duration
+ * between Porto Corsini and the city is a seasonal shuttle timetable run by
+ * a third party, which is not the same thing as a drive time. `source`
+ * carries that distinction so it cannot be rendered without it.
+ */
+export type RavennaJourney = {
+  between: string;
+  time: string;
+  /** The road distance where one can be attributed; the honest gap where not. */
+  distance: string;
+  source: string;
+};
+
+
 export type RavennaHub = PageChrome & {
   hero: {
     eyebrow: string;
@@ -137,6 +156,15 @@ export type RavennaHub = PageChrome & {
     heading: string;
     lead: string;
     paragraphs: string[];
+  };
+  /** Journey times. Optional, and every row carries its attribution. */
+  journey?: {
+    id: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    rows: RavennaJourney[];
+    footnote: string;
   };
   onward: {
     id: string;
@@ -186,6 +214,22 @@ export type RavennaTerminal = PageChrome & {
     heading: string;
     lead: string;
     paragraphs: string[];
+    source: Source;
+  };
+  /**
+   * Journey times. Every row here is a THIRD PARTY's scheduled shuttle
+   * duration, never a drive time, because no authority publishes a drive
+   * time for this port. `basis` states which it is, and is required so that
+   * a later edit cannot quietly promote a coach timetable into a promise
+   * about a car.
+   */
+  journey?: {
+    id: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    rows: { between: string; time: string; basis: string }[];
+    footnote: string;
     source: Source;
   };
   directions: {

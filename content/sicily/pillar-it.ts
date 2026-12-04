@@ -218,7 +218,7 @@ export const sicilyPillarIt: SicilyPillar = {
         source: "La voce sull'aeroporto, che riporta 2,3 miglia nautiche",
       },
     ],
-    footnote: "Sono le quattro cifre che possiamo attribuire a una fonte, e per questo sono le uniche. Ogni pagina di destinazione del cluster porta le proprie distanze con le proprie fonti, tutte indicate come approssimative: in Sicilia i chilometraggi stradali cambiano da un pianificatore all'altro a seconda del percorso e della stagione. L'itinerario effettivo lo confermiamo al preventivo. I tempi di percorrenza non li pubblichiamo affatto: una statale costiera ad agosto e la stessa strada a marzo non sono la stessa strada.",
+    footnote: "Sono le quattro cifre che possiamo attribuire a una fonte, e per questo sono le uniche. Ogni pagina di destinazione del cluster porta le proprie distanze con le proprie fonti, tutte indicate come approssimative: in Sicilia i chilometraggi stradali cambiano da un pianificatore all'altro a seconda del percorso e della stagione. L'itinerario effettivo lo confermiamo al preventivo. I tempi di percorrenza compaiono solo su alcune pagine del cluster, sempre come intervallo e sempre dichiarando la discordanza fra le fonti, perché una statale costiera ad agosto e la stessa strada a marzo non sono la stessa strada; dove non abbiamo potuto attribuire un tempo, non lo indichiamo.",
   },
 
   alternatives: {

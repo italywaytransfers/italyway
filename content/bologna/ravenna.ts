@@ -55,6 +55,30 @@ const en: RavennaHub = {
     ],
   },
 
+  journey: {
+    id: "journey",
+    eyebrow: "How long it takes",
+    heading: "Journey times to and from Ravenna",
+    lead: "Two legs account for almost every request here, and they are sourced differently — one from route planners that broadly agree, the other from a third party's shuttle timetable, which is not the same thing as a drive time and is not presented as one.",
+    rows: [
+      {
+        between: "Bologna Airport (BLQ) to Ravenna",
+        time: "About an hour",
+        distance: "Roughly 80 to 90 km, almost all of it on the A14",
+        source:
+          "Mapped driving times, which cluster between about 56 and 65 minutes for the motorway run. The lower figures assume free-flowing traffic for the whole distance, so an hour is the honest planning number",
+      },
+      {
+        between: "Porto Corsini cruise terminal to Ravenna city centre",
+        time: "About 30 minutes by the seasonal shuttle",
+        distance: "Not settled — the port operator says 13 km, the regional tourism authority about 15 km",
+        source:
+          "Visit Ravenna's own shuttle timetable, which gives about 30 minutes to both the city centre and the railway station. That is a scheduled coach making more than one stop, so treat it as a ceiling rather than as the time a car takes. The terminal page sets out why the distance itself is not settled",
+      },
+    ],
+    footnote: "No figure here is averaged with another and none of them is ours. The terminal page sets out the distance disagreement in full rather than resolving it, because resolving it would mean choosing between two official sources. A private transfer is confirmed with its own routing and timing when we quote.",
+  },
+
   onward: {
     id: "onward",
     heading: "From Ravenna",
@@ -157,6 +181,30 @@ const it: RavennaHub = {
       "La cosa conta per via di che cosa si scrive quando si chiede un'auto. Una richiesta «per Ravenna» fatta da chi intende la nave è una richiesta alla destinazione sbagliata, ed è l'errore che si scopre quando non c'è più tempo per rimediare. Se c'è di mezzo una nave, ditelo e indicate Porto Corsini.",
       "Serviamo entrambi, e sono viaggi davvero diversi. La pagina del terminal espone ciò che si sa del porto, ciò su cui le fonti pubblicate non concordano e ciò che nessuno pubblica affatto.",
     ],
+  },
+
+  journey: {
+    id: "tempi",
+    eyebrow: "Quanto ci vuole",
+    heading: "Tempi di percorrenza da e per Ravenna",
+    lead: "Due tratte coprono quasi tutte le richieste, e hanno fonti diverse: una viene da pianificatori di percorso che concordano a grandi linee, l'altra dall'orario di una navetta di terzi, che non è la stessa cosa di un tempo in auto e non viene presentata come tale.",
+    rows: [
+      {
+        between: "Aeroporto di Bologna (BLQ)-Ravenna",
+        time: "Circa un'ora",
+        distance: "Intorno agli 80-90 km, quasi tutti in A14",
+        source:
+          "Tempi di percorrenza mappati, che si collocano fra i 56 e i 65 minuti circa per il tratto autostradale. Le cifre più basse presuppongono traffico scorrevole per tutta la distanza, quindi un'ora è il dato onesto su cui pianificare",
+      },
+      {
+        between: "Terminal crociere di Porto Corsini-centro di Ravenna",
+        time: "Circa 30 minuti con la navetta stagionale",
+        distance: "Non è stabilita: l'operatore portuale indica 13 km, l'ente turistico regionale circa 15 km",
+        source:
+          "L'orario della navetta di Visit Ravenna, che indica circa 30 minuti sia per il centro sia per la stazione. È un servizio di linea con più fermate, quindi va letto come limite massimo e non come il tempo di un'auto. Sulla pagina del terminal è spiegato perché la distanza non sia stabilita",
+      },
+    ],
+    footnote: "Nessun dato qui è la media di altri e nessuno è nostro. La pagina del terminal espone per intero la divergenza sulla distanza invece di risolverla, perché risolverla significherebbe scegliere fra due fonti ufficiali. Un transfer privato viene confermato con il proprio itinerario e i propri tempi al momento del preventivo.",
   },
 
   onward: {

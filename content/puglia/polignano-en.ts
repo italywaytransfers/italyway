@@ -31,7 +31,13 @@ import type { PolignanoPage } from "./types";
  * attributed to a source, because the entry carries no prose about the
  * cliffs — only Lama Monachile as a named landmark.
  *
- * No prices, no fleet claims, no testimonials, no guarantees, no named
+ * Vehicle capacities, added 4 December 2026, come from `content/fleet.ts`
+ * and are shared with every other page that states them. They are not a
+ * fleet claim: they are ceilings on what can be requested, the vehicle
+ * belongs to the licensed local operator who carries out the journey, and
+ * no make, model or photograph appears.
+ *
+ * No prices, no owned fleet, no testimonials, no guarantees, no named
  * venue or hotel partnerships.
  */
 
@@ -248,6 +254,10 @@ export const polignanoEn: PolignanoPage = {
       {
         question: "How much does a transfer to Polignano cost?",
         answer: "There is no price list. It depends on the route, the vehicle, the number of passengers and the date. Describe the journey and you will get a written quotation; nothing is charged until you have agreed it.",
+      },
+      {
+        question: "How many passengers and how much luggage fits in one vehicle?",
+        answer: "A sedan takes up to 3 passengers with up to 3 pieces of luggage. A van takes up to 7 passengers with up to 10 pieces. A large van adds an eighth seat but keeps the same ten-piece luggage ceiling, which makes it the choice for a party of eight rather than for seven people carrying extra bags. Above eight passengers or ten pieces something larger can be arranged, but it is not a fixed option on a list, so we would rather tell you what is genuinely available than publish a capacity we cannot stand behind. Send the headcount and the bag count together: a party of four with eight cases needs a van, not a sedan.",
       },
       {
         question: "Do you operate the vehicles yourselves?",

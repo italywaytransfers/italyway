@@ -12,6 +12,7 @@ import {
 import { ClosingCta } from "@/components/site/closing-cta";
 import { HeroConstraint } from "@/components/site/heroes";
 import { ravennaTerminal } from "@/content/bologna/terminal";
+import { fleet } from "@/content/fleet";
 import { pathFor, pathWithHash } from "@/lib/routes";
 import { quotePathFor, type Locale } from "@/lib/site";
 
@@ -42,6 +43,7 @@ import { quotePathFor, type Locale } from "@/lib/site";
  */
 export function RavennaTerminalPage({ locale }: { locale: Locale }) {
   const c = ravennaTerminal[locale];
+  const f = fleet[locale];
   const quote = quotePathFor(locale);
   const t = c.disagreement.table;
 
@@ -112,6 +114,70 @@ export function RavennaTerminalPage({ locale }: { locale: Locale }) {
         >
           {c.marquee.source.text}
         </SourceNote>
+      </Band>
+
+      {/* The published durations, with what they actually measure in the
+          third column. The `basis` cell is the whole point of this table:
+          a 30-minute coach that collects from four hotels and a 30-minute
+          drive are different claims, and the page would be dishonest if it
+          showed the number without saying which one it is. */}
+      {c.journey ? (
+        <Band
+          id={c.journey.id}
+          labelledBy={`${c.journey.id}-heading`}
+          tone="sunken"
+          size="wide"
+        >
+          <Eyebrow>{c.journey.eyebrow}</Eyebrow>
+          <BandHeading
+            id={`${c.journey.id}-heading`}
+            lead={c.journey.lead}
+            className="mt-4"
+          >
+            {c.journey.heading}
+          </BandHeading>
+          <DataTable
+            className="mt-8"
+            caption={c.journey.heading}
+            columns={[
+              locale === "it" ? "Tratta" : "Leg",
+              locale === "it" ? "Durata pubblicata" : "Published duration",
+              locale === "it" ? "Che cosa misura" : "What it measures",
+            ]}
+            rows={c.journey.rows.map((r) => ({
+              id: r.between,
+              cells: [r.between, r.time, r.basis],
+            }))}
+          />
+          <Paragraphs items={[c.journey.footnote]} className="mt-7" />
+          <SourceNote
+            href={c.journey.source.href}
+            linkText={c.journey.source.linkText}
+            className="mt-7 border-t border-border pt-5"
+          >
+            {c.journey.source.text}
+          </SourceNote>
+        </Band>
+      ) : null}
+
+      {/* Vehicles. Shared figures (content/fleet.ts). On a cruise page the
+          luggage column matters more than anywhere else on the site: a
+          party coming off a ship has every bag it travelled with. */}
+      <Band id="vehicles" labelledBy="vehicles-heading" size="wide">
+        <Eyebrow>{f.eyebrow}</Eyebrow>
+        <BandHeading id="vehicles-heading" lead={f.lead} className="mt-4">
+          {f.heading}
+        </BandHeading>
+        <DataTable
+          className="mt-8"
+          caption={f.heading}
+          columns={[f.columns.vehicle, f.columns.seats, f.columns.bags, f.columns.suits]}
+          rows={f.classes.map((v) => ({
+            id: v.id,
+            cells: [v.name, v.seats, v.bags, v.suits],
+          }))}
+        />
+        <Paragraphs items={[f.tradeOff.body, f.larger.body, f.note]} className="mt-7" />
       </Band>
 
       <Band

@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Container } from "@/components/site/container";
 import { Cta } from "@/components/site/cta";
 import { polignanoPage } from "@/content/puglia";
+import { fleet } from "@/content/fleet";
 import { isPublished, pathFor } from "@/lib/routes";
 import { quotePathFor, type Locale } from "@/lib/site";
 
@@ -75,6 +76,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 
 export function PolignanoPageView({ locale }: { locale: Locale }) {
   const c = polignanoPage[locale];
+  const f = fleet[locale];
   const quoteHref = quotePathFor(locale);
   const en = locale === "en";
 
@@ -342,6 +344,117 @@ export function PolignanoPageView({ locale }: { locale: Locale }) {
                 );
               })}
             </ul>
+          </Container>
+        </section>
+
+        {/* ── Vehicles ────────────────────────────────────────────────────
+            The capacities are shared (content/fleet.ts); the presentation is
+            this page's. Laid out as a stack, smallest class at the top,
+            because that is what the classes are — and because the column
+            that matters is the second figure, not the first. */}
+        <section
+          id="vehicles"
+          className="scroll-mt-24 py-14 sm:py-18"
+          style={{ background: "var(--po-bleach-deep)" }}
+        >
+          <Container size="prose">
+            <p className="type-label" style={{ color: "var(--po-sun)" }}>
+              {f.eyebrow}
+            </p>
+            <Heading>{f.heading}</Heading>
+            <p className="mt-6 type-lead" style={{ color: "var(--po-muted)" }}>
+              {f.lead}
+            </p>
+
+            <div className="mt-9 overflow-x-auto">
+              <table className="w-full min-w-[32rem] border-collapse text-left">
+                <caption className="sr-only">{f.heading}</caption>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid var(--po-deep)" }}>
+                    <th
+                      scope="col"
+                      className="pb-3 pr-6 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--po-deep)" }}
+                    >
+                      {f.columns.vehicle}
+                    </th>
+                    <th
+                      scope="col"
+                      className="pb-3 pr-6 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--po-deep)" }}
+                    >
+                      {f.columns.seats}
+                    </th>
+                    <th
+                      scope="col"
+                      className="pb-3 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--po-deep)" }}
+                    >
+                      {f.columns.bags}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {f.classes.map((v) => (
+                    <tr key={v.id} style={{ borderBottom: "1px solid var(--po-rule)" }}>
+                      <th
+                        scope="row"
+                        className="py-4 pr-6 align-top font-heading type-h3 font-normal"
+                        style={{ color: "var(--po-ink)" }}
+                      >
+                        {v.name}
+                        <span
+                          className="mt-2 block max-w-[38ch] type-caption font-sans font-normal"
+                          style={{ color: "var(--po-muted)" }}
+                        >
+                          {v.suits}
+                        </span>
+                      </th>
+                      <td
+                        className="py-4 pr-6 align-top type-small font-medium"
+                        style={{ color: "var(--po-ink)" }}
+                      >
+                        {v.seats}
+                      </td>
+                      <td
+                        className="py-4 align-top type-small font-medium"
+                        style={{ color: "var(--po-sun)" }}
+                      >
+                        {v.bags}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              className="mt-9 border-l-4 py-1 pl-5"
+              style={{ borderColor: "var(--po-sun)" }}
+            >
+              <h3 className="font-heading type-h3" style={{ color: "var(--po-ink)" }}>
+                {f.tradeOff.heading}
+              </h3>
+              <p className="mt-2 type-body" style={{ color: "var(--po-ink)" }}>
+                {f.tradeOff.body}
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <h3 className="font-heading type-h3" style={{ color: "var(--po-ink)" }}>
+                {f.larger.heading}
+              </h3>
+              <p className="mt-2 type-small" style={{ color: "var(--po-muted)" }}>
+                {f.larger.body}
+              </p>
+            </div>
+
+            <p
+              className="mt-8 border-t pt-5 type-caption"
+              style={{ borderColor: "var(--po-rule)", color: "var(--po-muted)" }}
+            >
+              {f.note}
+            </p>
           </Container>
         </section>
 

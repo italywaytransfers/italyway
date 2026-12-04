@@ -4,6 +4,7 @@ import { Container } from "@/components/site/container";
 import { Cta } from "@/components/site/cta";
 import { RouteLink } from "@/components/sicily/airport-shared";
 import { taorminaPage } from "@/content/sicily";
+import { fleet } from "@/content/fleet";
 import { pageName } from "@/content/page-names";
 import { isPublished, pathFor, type PageId } from "@/lib/routes";
 import { quotePathFor, type Locale } from "@/lib/site";
@@ -120,6 +121,7 @@ function PageLink({ id, locale }: { id: PageId; locale: Locale }) {
 
 export function TaorminaPageView({ locale }: { locale: Locale }) {
   const c = taorminaPage[locale];
+  const f = fleet[locale];
   const quoteHref = quotePathFor(locale);
   const en = locale === "en";
 
@@ -221,6 +223,89 @@ export function TaorminaPageView({ locale }: { locale: Locale }) {
           </p>
         </Terrace>
 
+        {/* Times, on the same level as arrival because it is the same
+            question: both are about getting here, not about being here. A
+            real <table> rather than a card grid — three columns of figures
+            with a source on each row is tabular data, and marking it up as
+            such is what lets it be read aloud, and quoted, correctly. */}
+        {c.journey ? (
+          <Terrace step={1} id="journey">
+            <Heading eyebrow={c.journey.eyebrow}>{c.journey.heading}</Heading>
+            <p className="mt-4 max-w-[64ch] type-lead" style={{ color: "var(--tm-muted)" }}>
+              {c.journey.lead}
+            </p>
+
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full min-w-[34rem] border-collapse text-left">
+                <caption className="sr-only">{c.journey.heading}</caption>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid var(--tm-ionian)" }}>
+                    <th
+                      scope="col"
+                      className="pb-3 pr-6 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--tm-ionian-deep)" }}
+                    >
+                      {en ? "Leg" : "Tratta"}
+                    </th>
+                    <th
+                      scope="col"
+                      className="pb-3 pr-6 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--tm-ionian-deep)" }}
+                    >
+                      {en ? "Time" : "Tempo"}
+                    </th>
+                    <th
+                      scope="col"
+                      className="pb-3 type-caption font-medium uppercase tracking-[0.1em]"
+                      style={{ color: "var(--tm-ionian-deep)" }}
+                    >
+                      {en ? "Distance" : "Distanza"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.journey.rows.map((r) => (
+                    <tr key={r.between} style={{ borderBottom: "1px solid var(--tm-rule)" }}>
+                      <th
+                        scope="row"
+                        className="py-4 pr-6 align-top font-heading type-h3 font-normal"
+                        style={{ color: "var(--tm-ink)" }}
+                      >
+                        {r.between}
+                        <span
+                          className="mt-2 block max-w-[34ch] type-caption font-sans"
+                          style={{ color: "var(--tm-muted)" }}
+                        >
+                          {r.source}
+                        </span>
+                      </th>
+                      <td
+                        className="py-4 pr-6 align-top type-small font-medium"
+                        style={{ color: "var(--tm-bougainvillea)" }}
+                      >
+                        {r.time}
+                      </td>
+                      <td
+                        className="py-4 align-top type-small"
+                        style={{ color: "var(--tm-muted)" }}
+                      >
+                        {r.distance}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p
+              className="mt-7 max-w-[70ch] border-l-4 py-1 pl-5 type-small"
+              style={{ borderColor: "var(--tm-rule)", color: "var(--tm-muted)" }}
+            >
+              {c.journey.footnote}
+            </p>
+          </Terrace>
+        ) : null}
+
         {/* The lowest and most important terrace: the arrival problem. */}
         <Terrace step={2} id="kerb">
           <Heading eyebrow={en ? "The last few hundred metres" : "Gli ultimi metri"}>
@@ -292,6 +377,77 @@ export function TaorminaPageView({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
+        </Terrace>
+
+        {/* Vehicles. The figures come from content/fleet.ts, shared with
+            every other page that states them; the shape is this page's own.
+            Ordered sedan → van → large van, and the seats-versus-luggage
+            point is given the emphasis because it is the thing that
+            actually goes wrong. */}
+        <Terrace step={1} id="vehicles">
+          <Heading eyebrow={f.eyebrow}>{f.heading}</Heading>
+          <p className="mt-4 max-w-[64ch] type-lead" style={{ color: "var(--tm-muted)" }}>
+            {f.lead}
+          </p>
+
+          <ul className="mt-9">
+            {f.classes.map((v) => (
+              <li
+                key={v.id}
+                className="border-t py-6"
+                style={{ borderColor: "var(--tm-rule)" }}
+              >
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                  <h3 className="font-heading type-h3" style={{ color: "var(--tm-ink)" }}>
+                    {v.name}
+                  </h3>
+                  <p
+                    className="type-small font-medium"
+                    style={{ color: "var(--tm-ionian-deep)" }}
+                  >
+                    {v.seats}
+                  </p>
+                  <p
+                    className="type-small font-medium"
+                    style={{ color: "var(--tm-bougainvillea)" }}
+                  >
+                    {v.bags}
+                  </p>
+                </div>
+                <p className="mt-3 max-w-[70ch] type-small" style={{ color: "var(--tm-muted)" }}>
+                  {v.suits}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className="mt-8 border-l-4 py-1 pl-5"
+            style={{ borderColor: "var(--tm-bougainvillea)" }}
+          >
+            <h3 className="font-heading type-h3" style={{ color: "var(--tm-ink)" }}>
+              {f.tradeOff.heading}
+            </h3>
+            <p className="mt-2 max-w-[70ch] type-body" style={{ color: "var(--tm-ink)" }}>
+              {f.tradeOff.body}
+            </p>
+          </div>
+
+          <div className="mt-8">
+            <h3 className="font-heading type-h3" style={{ color: "var(--tm-ink)" }}>
+              {f.larger.heading}
+            </h3>
+            <p className="mt-2 max-w-[70ch] type-small" style={{ color: "var(--tm-muted)" }}>
+              {f.larger.body}
+            </p>
+          </div>
+
+          <p
+            className="mt-8 max-w-[70ch] border-t pt-5 type-caption"
+            style={{ borderColor: "var(--tm-rule)", color: "var(--tm-muted)" }}
+          >
+            {f.note}
+          </p>
         </Terrace>
 
         <Terrace step={1} tone="deep">

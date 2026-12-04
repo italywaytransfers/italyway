@@ -32,12 +32,25 @@ import type { SicilyDestination } from "./types";
  * hours, no camera status and no car-park capacity.
  *
  * Deliberately absent: the name of the railway station (attested only in a
- * page summary we could not verify), the cable car's frequency and journey
- * time (travel sources only), and any road distance to Catania, Messina or
- * Etna. See docs/sicily-cluster-plan.md.
+ * page summary we could not verify) and the cable car's frequency and
+ * journey time (travel sources only). See docs/sicily-cluster-plan.md.
  *
- * No prices, no journey times, no fleet claims, no partnerships, no
- * testimonials.
+ * ── Journey times, added 4 December 2026 ───────────────────────────
+ * This page previously refused to publish any journey time, and said so in
+ * three places. That refusal rested on the sources disagreeing, which they
+ * still do — so the figures are published as ranges with the disagreement
+ * disclosed in the `source` field, rather than as single numbers that would
+ * imply a precision none of them support. A range that is honest about its
+ * spread is more use to a reader standing at a luggage belt than silence
+ * was, and silence was also costing the page every question of the form
+ * "how long does it take".
+ *
+ * The Etna figure is the exception: it is a single number because the town's
+ * own encyclopedic entry states it.
+ *
+ * Vehicle capacities come from `content/fleet.ts` and are not restated here.
+ *
+ * No prices, no partnerships, no testimonials.
  */
 
 export const taorminaEn: SicilyDestination = {
@@ -58,7 +71,7 @@ export const taorminaEn: SicilyDestination = {
       { label: "Above the sea", value: "About 250 m" },
       { label: "Province", value: "Metropolitan City of Messina" },
       { label: "Usual airport", value: "Catania (CTA)" },
-      { label: "Population", value: "10,440 (2025)" },
+      { label: "Drive from CTA", value: "About 45–60 min" },
     ],
   },
 
@@ -79,7 +92,7 @@ export const taorminaEn: SicilyDestination = {
         id: "catania-airport",
         route: "route-cta-taormina",
         label: "By air",
-        body: "Catania–Fontanarossa is the airport for Taormina, and the approach runs up the coast from the south. The airport page covers being met there, the terminals and the onward routes. We publish no journey time for the run up: the figures in circulation disagree and the coast road in August is not the coast road in March.",
+        body: "Catania–Fontanarossa is the airport for Taormina, and the approach runs up the coast from the south. The airport page covers being met there, the terminals and the onward routes. The run up the coast is roughly 45 minutes to an hour; route planners disagree about both the distance and the time, so the figure below is a range rather than a promise, and the coast road in August is not the coast road in March.",
       },
       {
         id: "messina-cruise-port",
@@ -88,6 +101,36 @@ export const taorminaEn: SicilyDestination = {
       },
     ],
     note: "Whichever way you arrive, tell us the name of the hotel as well as the street. In Taormina that is not politeness — it decides where the vehicle is allowed to stop, and the property is usually the only one who can arrange otherwise.",
+  },
+
+  journey: {
+    eyebrow: "How long it takes",
+    heading: "Journey times to Taormina",
+    lead: "Every figure here is a range, and the range is the honest form: the published sources for these legs disagree with one another by ten minutes or more, and the coast road in August is a different road from the same road in March.",
+    rows: [
+      {
+        between: "Catania Airport (CTA) to Taormina",
+        time: "About 45 minutes to an hour",
+        distance: "Between about 56 and 68 km, depending whose figure you take",
+        source:
+          "Mapped driving times, which disagree: the lower end comes from route planners giving around 56 km, the upper from those giving 66–68 km. We print the spread rather than pick a winner",
+      },
+      {
+        between: "Messina cruise port to Taormina",
+        time: "About 40 to 50 minutes",
+        distance: "Around 50 to 54 km down the coast",
+        source:
+          "Mapped driving times and cruise-port guides, which cluster more tightly on this leg than on the Catania one",
+      },
+      {
+        between: "Taormina to Mount Etna",
+        time: "Approximately 45 minutes",
+        distance: "Not stated by the source, so not stated here",
+        source:
+          "Taormina's own encyclopedic entry, which gives the drive directly. The one single figure on this page rather than a range, because one source states it plainly",
+      },
+    ],
+    footnote: "These are driving times in ordinary conditions and none of them includes the last part of a Taormina arrival, which is the part that varies most: whether a vehicle can approach your door depends on the property, and where it cannot there is a walk on the end that no route planner measures. Syracuse, Giardini Naxos and Isola Bella are deliberately absent from this table — we could not attribute a time for them, and the operator confirms the routing and the timing when we quote.",
   },
 
   kerb: {
@@ -203,7 +246,11 @@ export const taorminaEn: SicilyDestination = {
       },
       {
         question: "How long does the drive from Catania Airport take?",
-        answer: "We do not publish a figure, and that is a decision rather than an evasion: the times in circulation disagree with one another and the coast road in August is not the coast road in March. The operator confirms the routing and the timing when we quote.",
+        answer: "Roughly 45 minutes to an hour. That is a range rather than a single figure on purpose: the published sources disagree about the distance as well as the time, putting it anywhere between about 56 and 68 km, and the coast road in August is not the coast road in March. Add the last stretch in Taormina itself, which depends on whether your hotel can get a vehicle to its door. The operator confirms the routing and the timing when we quote.",
+      },
+      {
+        question: "How many people and how much luggage fits in one vehicle?",
+        answer: "A sedan takes up to 3 passengers with up to 3 pieces of luggage. A van takes up to 7 passengers with up to 10 pieces. A large van adds an eighth seat but keeps the same ten-piece luggage ceiling, so it is the right choice for a party of eight rather than for seven people with extra bags. Above eight passengers or ten pieces we can arrange something larger, but it is not a fixed option and we would rather tell you what is genuinely available than publish a capacity we cannot stand behind. In Taormina the luggage number matters more than usual: if the last stretch is on foot it will be on a slope and probably on steps.",
       },
       {
         question: "Can you arrange a day on Etna from Taormina?",

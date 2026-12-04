@@ -1,6 +1,8 @@
 import { Band } from "@/components/site/band";
 import {
   BandHeading,
+  Callout,
+  DataTable,
   Eyebrow,
   LinkIndex,
   Paragraphs,
@@ -9,6 +11,7 @@ import {
 import { ClosingCta } from "@/components/site/closing-cta";
 import { HeroBand } from "@/components/site/heroes";
 import { ravennaHub } from "@/content/bologna/ravenna";
+import { fleet } from "@/content/fleet";
 import { pathFor, pathWithHash } from "@/lib/routes";
 import { quotePathFor, type Locale } from "@/lib/site";
 
@@ -33,6 +36,7 @@ import { quotePathFor, type Locale } from "@/lib/site";
  */
 export function RavennaHubPage({ locale }: { locale: Locale }) {
   const c = ravennaHub[locale];
+  const f = fleet[locale];
   const quote = quotePathFor(locale);
 
   return (
@@ -59,6 +63,68 @@ export function RavennaHubPage({ locale }: { locale: Locale }) {
           {c.port.heading}
         </BandHeading>
         <Paragraphs items={c.port.paragraphs} className="mt-7" />
+      </Band>
+
+      {/* Times. A real table, because three columns of figures with a
+          source on each row is tabular data — and because the second row
+          has to carry a caveat (a shuttle timetable is not a drive time)
+          that a bare number would lose. */}
+      {c.journey ? (
+        <Band
+          id={c.journey.id}
+          labelledBy={`${c.journey.id}-heading`}
+          tone="sunken"
+          size="wide"
+        >
+          <Eyebrow>{c.journey.eyebrow}</Eyebrow>
+          <BandHeading
+            id={`${c.journey.id}-heading`}
+            lead={c.journey.lead}
+            className="mt-4"
+          >
+            {c.journey.heading}
+          </BandHeading>
+          <DataTable
+            className="mt-8"
+            caption={c.journey.heading}
+            columns={[
+              locale === "it" ? "Tratta" : "Leg",
+              locale === "it" ? "Tempo" : "Time",
+              locale === "it" ? "Distanza" : "Distance",
+              locale === "it" ? "Fonte" : "Source",
+            ]}
+            rows={c.journey.rows.map((r) => ({
+              id: r.between,
+              cells: [r.between, r.time, r.distance, r.source],
+            }))}
+          />
+          <Paragraphs items={[c.journey.footnote]} className="mt-7" />
+        </Band>
+      ) : null}
+
+      {/* Vehicles. Figures from content/fleet.ts, shared with every other
+          page that states them. */}
+      <Band id="vehicles" labelledBy="vehicles-heading" size="wide">
+        <Eyebrow>{f.eyebrow}</Eyebrow>
+        <BandHeading id="vehicles-heading" lead={f.lead} className="mt-4">
+          {f.heading}
+        </BandHeading>
+        <DataTable
+          className="mt-8"
+          caption={f.heading}
+          columns={[f.columns.vehicle, f.columns.seats, f.columns.bags, f.columns.suits]}
+          rows={f.classes.map((v) => ({
+            id: v.id,
+            cells: [v.name, v.seats, v.bags, v.suits],
+          }))}
+        />
+        <Callout heading={f.tradeOff.heading} tone="accent" className="mt-8">
+          <p>{f.tradeOff.body}</p>
+        </Callout>
+        <Callout heading={f.larger.heading} className="mt-6">
+          <p>{f.larger.body}</p>
+        </Callout>
+        <Paragraphs items={[f.note]} className="mt-7" />
       </Band>
 
       <Band

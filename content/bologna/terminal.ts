@@ -44,6 +44,18 @@ const operatorIt = {
   href: "https://rccp.it/en/guests/",
 };
 
+const shuttleEn = {
+  text: "The shuttle durations are Visit Ravenna's own, from the regional tourism body's transfer pages, read on 4 December 2026. They are scheduled coach times on a seasonal service that is not ours, and the two pages disagree with each other about the operating dates:",
+  linkText: "Visit Ravenna publishes its cruise-terminal transfer timetable",
+  href: "https://www.turismo.ra.it/en/ravenna-cruise-terminal/transfer-cruise-terminal-ravenna",
+};
+
+const shuttleIt = {
+  text: "Le durate della navetta sono quelle di Visit Ravenna, dalle pagine transfer dell'ente turistico regionale, consultate il 4 dicembre 2026. Sono orari di un servizio di linea stagionale che non è nostro, e le due pagine non concordano fra loro sulle date di esercizio:",
+  linkText: "Visit Ravenna pubblica l'orario dei transfer dal terminal crociere",
+  href: "https://www.turismo.ra.it/en/ravenna-cruise-terminal/transfer-cruise-terminal-ravenna",
+};
+
 const en: RavennaTerminal = {
   meta: {
     title: "Ravenna Cruise Terminal at Porto Corsini transfers",
@@ -140,6 +152,32 @@ const en: RavennaTerminal = {
       "What the operator does publish is more useful than it sounds: bus line 90 runs between the terminal area and Ravenna's railway station, the official radio taxi service operates around the clock from a rank at that station, and there is free parking for roughly a hundred and fifty cars near the terminal. Those are public facts about the port, not an account of our service.",
     ],
     source: operatorEn,
+  },
+
+  journey: {
+    id: "times",
+    eyebrow: "How long it takes",
+    heading: "The only published durations for this journey",
+    lead: "No authority publishes a driving time between this terminal and Ravenna, so none is invented here. What does exist is a seasonal shuttle timetable run by the regional tourism body, and its figures are given below for what they are: scheduled coach times on somebody else's service.",
+    rows: [
+      {
+        between: "Terminal to Ravenna city centre",
+        time: "About 30 minutes",
+        basis: "Scheduled shuttle, multiple pick-up points at hotels in the centre",
+      },
+      {
+        between: "Terminal to Ravenna railway station",
+        time: "About 30 minutes",
+        basis: "Scheduled shuttle, setting down about 300 m from the station rather than at it",
+      },
+      {
+        between: "Terminal to Marina Romea",
+        time: "About 15 minutes",
+        basis: "Scheduled shuttle. The shortest of the published legs, and the clearest sign that the 30-minute figures include stopping rather than driving",
+      },
+    ],
+    footnote: "A scheduled coach that collects from several hotels is not a car that leaves the pier and arrives, so read 30 minutes as a ceiling rather than as the time a private transfer takes — and note that the distance those minutes cover is itself disputed, at 13 km by the port operator and about 15 km by the tourism authority. We publish no driving time of our own for this leg: the routing and the timing are confirmed for your sailing when we reply.",
+    source: shuttleEn,
   },
 
   directions: {
@@ -325,6 +363,32 @@ const it: RavennaTerminal = {
       "Ciò che l'operatore pubblica è più utile di quanto sembri: la linea 90 collega l'area del terminal alla stazione ferroviaria di Ravenna, il servizio ufficiale di radiotaxi è attivo ventiquattr'ore su ventiquattro da un posteggio presso quella stazione, e vicino al terminal c'è un parcheggio gratuito per circa centocinquanta auto. Sono dati pubblici sul porto, non un resoconto del nostro servizio.",
     ],
     source: operatorIt,
+  },
+
+  journey: {
+    id: "tempi",
+    eyebrow: "Quanto ci vuole",
+    heading: "Le uniche durate pubblicate per questo tragitto",
+    lead: "Nessun ente pubblica un tempo di percorrenza in auto fra questo terminal e Ravenna, quindi qui non ne inventiamo uno. Quello che esiste è l'orario di una navetta stagionale gestita dall'ente turistico regionale, e i suoi dati sono riportati qui sotto per quello che sono: orari di un servizio di linea di terzi.",
+    rows: [
+      {
+        between: "Terminal-centro di Ravenna",
+        time: "Circa 30 minuti",
+        basis: "Navetta di linea, con più punti di raccolta presso alberghi del centro",
+      },
+      {
+        between: "Terminal-stazione di Ravenna",
+        time: "Circa 30 minuti",
+        basis: "Navetta di linea, con discesa a circa 300 m dalla stazione e non davanti alla stazione",
+      },
+      {
+        between: "Terminal-Marina Romea",
+        time: "Circa 15 minuti",
+        basis: "Navetta di linea. È la più breve fra le tratte pubblicate, e il segnale più chiaro che i 30 minuti comprendono le fermate e non la sola guida",
+      },
+    ],
+    footnote: "Un mezzo di linea che passa da più alberghi non è un'auto che parte dal molo e arriva: leggete quindi i 30 minuti come limite massimo e non come il tempo di un transfer privato. Si aggiunga che la distanza coperta da quei minuti è a sua volta discussa: 13 km secondo l'operatore portuale, circa 15 km secondo l'ente turistico. Non pubblichiamo un nostro tempo di percorrenza per questa tratta: itinerario e tempi vengono confermati per la vostra crociera nella risposta.",
+    source: shuttleIt,
   },
 
   directions: {

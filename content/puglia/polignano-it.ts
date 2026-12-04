@@ -21,6 +21,13 @@ import type { PolignanoPage } from "./types";
  * Si legge ovunque che Domenico Modugno sia nato qui. Quella voce non lo
  * nomina affatto, e questa pagina quindi non lo afferma.
  *
+ * Le capienze dei veicoli, aggiunte il 4 dicembre 2026, vengono da
+ * `content/fleet.ts` e sono condivise con tutte le altre pagine che le
+ * indicano. Non sono un'affermazione su una flotta: sono limiti massimi di
+ * quello che si può richiedere, il veicolo è dell'operatore locale
+ * autorizzato che svolge il servizio, e non compaiono marche, modelli o
+ * fotografie.
+ *
  * Nessun prezzo, nessuna flotta di proprietà, nessuna testimonianza,
  * nessuna garanzia, nessun accordo con strutture o location.
  */
@@ -238,6 +245,10 @@ export const polignanoIt: PolignanoPage = {
       {
         question: "Quanto costa un transfer per Polignano?",
         answer: "Non esiste un listino. Dipende dal percorso, dal veicolo, dal numero di passeggeri e dalla data. Descrivete il tragitto e riceverete un preventivo scritto; non viene addebitato nulla finché non lo avete accettato.",
+      },
+      {
+        question: "Quanti passeggeri e quanti bagagli entrano in un veicolo?",
+        answer: "Una berlina porta fino a 3 passeggeri con 3 bagagli. Un van arriva a 7 passeggeri con 10 bagagli. Un van grande aggiunge un ottavo posto ma mantiene lo stesso tetto di dieci bagagli: è quindi la scelta per un gruppo di otto persone, non per sette persone con più valigie. Sopra gli otto passeggeri o i dieci bagagli si può organizzare qualcosa di più capiente, ma non è un'opzione fissa in elenco: preferiamo dirvi cosa è davvero disponibile piuttosto che pubblicare una capienza che non potremmo garantire. Indicate insieme quante persone siete e quanti bagagli avete: quattro persone con otto valigie hanno bisogno di un van, non di una berlina.",
       },
       {
         question: "I veicoli sono vostri?",

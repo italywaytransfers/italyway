@@ -20,12 +20,24 @@ import type { SicilyDestination } from "./types";
  * capienze di parcheggio.
  *
  * Non compaiono qui: il nome della stazione ferroviaria (attestato solo in
- * un riassunto non verificabile), frequenza e durata della funivia (solo
- * fonti di viaggio) e qualunque distanza stradale verso Catania, Messina o
- * l'Etna. Vedi docs/sicily-cluster-plan.md.
+ * un riassunto non verificabile) e frequenza e durata della funivia (solo
+ * fonti di viaggio). Vedi docs/sicily-cluster-plan.md.
  *
- * Nessun prezzo, nessun tempo di percorrenza, nessuna affermazione su
- * veicoli di proprietà, nessuna testimonianza.
+ * ─ Tempi di percorrenza, aggiunti il 4 dicembre 2026 ────────────
+ * Questa pagina prima rifiutava di pubblicare qualsiasi tempo di
+ * percorrenza, e lo diceva in tre punti. Quel rifiuto si basava sul fatto
+ * che le fonti non concordano, e non concordano ancora — quindi le cifre
+ * sono pubblicate come intervalli, con la discordanza dichiarata nel campo
+ * `source`, invece che come numeri secchi che suggerirebbero una precisione
+ * che nessuna fonte sostiene.
+ *
+ * La cifra sull'Etna è l'eccezione: è un numero singolo perché lo
+ * afferma la voce enciclopedica della città.
+ *
+ * Le capienze dei veicoli stanno in `content/fleet.ts` e non sono ripetute
+ * qui.
+ *
+ * Nessun prezzo, nessuna testimonianza.
  */
 
 export const taorminaIt: SicilyDestination = {
@@ -46,7 +58,7 @@ export const taorminaIt: SicilyDestination = {
       { label: "Sul livello del mare", value: "Circa 250 m" },
       { label: "Provincia", value: "Città metropolitana di Messina" },
       { label: "Scalo abituale", value: "Catania (CTA)" },
-      { label: "Abitanti", value: "10.440 (2025)" },
+      { label: "Dall'aeroporto CTA", value: "Circa 45–60 min" },
     ],
   },
 
@@ -67,7 +79,7 @@ export const taorminaIt: SicilyDestination = {
         id: "catania-airport",
         route: "route-cta-taormina",
         label: "In aereo",
-        body: "Catania-Fontanarossa è lo scalo di riferimento e la salita avviene da sud lungo la costa. L'incontro con l'autista, le aerostazioni e le tratte stanno sulla pagina dell'aeroporto. Non pubblichiamo un tempo di percorrenza: le cifre in circolazione non concordano e la costiera ad agosto non è la stessa strada di marzo.",
+        body: "Catania-Fontanarossa è lo scalo di riferimento e la salita avviene da sud lungo la costa. L'incontro con l'autista, le aerostazioni e le tratte stanno sulla pagina dell'aeroporto. La salita richiede circa 45 minuti–un'ora: le cifre in circolazione non concordano né sulla distanza né sui tempi, quindi quello qui sotto è un intervallo e non una promessa, e la costiera ad agosto non è la stessa strada di marzo.",
       },
       {
         id: "messina-cruise-port",
@@ -76,6 +88,36 @@ export const taorminaIt: SicilyDestination = {
       },
     ],
     note: "Comunque arriviate, indicateci il nome dell'albergo oltre alla via. A Taormina non è una formalità: decide dove il veicolo è autorizzato a fermarsi, e di norma è solo la struttura a poter fare diversamente.",
+  },
+
+  journey: {
+    eyebrow: "Quanto ci vuole",
+    heading: "Tempi di percorrenza per Taormina",
+    lead: "Ogni cifra qui è un intervallo, e l'intervallo è la forma onesta: le fonti pubblicate su queste tratte non concordano fra loro, con scarti di dieci minuti e oltre, e la costiera ad agosto è una strada diversa dalla stessa strada a marzo.",
+    rows: [
+      {
+        between: "Aeroporto di Catania (CTA)-Taormina",
+        time: "Circa 45 minuti–un'ora",
+        distance: "Fra i 56 e i 68 km circa, a seconda della fonte",
+        source:
+          "Tempi di percorrenza mappati, che non concordano: il minimo viene dai pianificatori che indicano circa 56 km, il massimo da quelli che indicano 66–68 km. Pubblichiamo lo scarto invece di scegliere una fonte",
+      },
+      {
+        between: "Porto crociere di Messina-Taormina",
+        time: "Circa 40–50 minuti",
+        distance: "Intorno ai 50–54 km lungo la costa",
+        source:
+          "Tempi mappati e guide portuali, che su questa tratta concordano più che su quella di Catania",
+      },
+      {
+        between: "Taormina-Etna",
+        time: "Circa 45 minuti",
+        distance: "La fonte non indica una distanza, quindi non la indichiamo",
+        source:
+          "La voce enciclopedica di Taormina, che riporta direttamente la durata. È l'unica cifra singola di questa pagina invece di un intervallo, perché una fonte la afferma in modo esplicito",
+      },
+    ],
+    footnote: "Sono tempi di guida in condizioni ordinarie e nessuno comprende l'ultima parte di un arrivo a Taormina, che è quella che varia di più: se un veicolo possa avvicinarsi al vostro portone dipende dalla struttura, e dove non può resta a piedi un tratto che nessun pianificatore misura. Siracusa, Giardini Naxos e Isola Bella non compaiono in questa tabella → non abbiamo potuto attribuire un tempo, e l'itinerario e i tempi li conferma l'operatore al momento del preventivo.",
   },
 
   kerb: {
@@ -191,7 +233,11 @@ export const taorminaIt: SicilyDestination = {
       },
       {
         question: "Quanto dura il tragitto dall'aeroporto di Catania?",
-        answer: "Non pubblichiamo una cifra, ed è una scelta e non una scappatoia: i tempi in circolazione non concordano fra loro e la costiera ad agosto non è la stessa strada di marzo. L'itinerario e i tempi li conferma l'operatore al momento del preventivo.",
+        answer: "Circa 45 minuti–un'ora. È un intervallo e non una cifra secca di proposito: le fonti pubblicate non concordano né sulla distanza né sui tempi, e collocano il percorso fra i 56 e i 68 km circa; la costiera ad agosto non è la stessa strada di marzo. A questo va aggiunto l'ultimo tratto dentro Taormina, che dipende da quanto il vostro albergo riesce ad avvicinare un veicolo. L'itinerario e i tempi li conferma l'operatore al momento del preventivo.",
+      },
+      {
+        question: "Quante persone e quanti bagagli entrano in un veicolo?",
+        answer: "Una berlina porta fino a 3 passeggeri con 3 bagagli. Un van arriva a 7 passeggeri con 10 bagagli. Un van grande aggiunge un ottavo posto ma mantiene lo stesso tetto di dieci bagagli: è quindi la scelta giusta per un gruppo di otto persone, non per sette persone con più valigie. Sopra gli otto passeggeri o i dieci bagagli possiamo organizzare qualcosa di più capiente, ma non è un'opzione fissa: preferiamo dirvi cosa è davvero disponibile piuttosto che pubblicare una capienza che non potremmo garantire. A Taormina il numero dei bagagli conta più del solito: se l'ultimo tratto è a piedi sarà in pendenza e probabilmente su scalini.",
       },
       {
         question: "Organizzate una giornata sull'Etna da Taormina?",

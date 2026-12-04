@@ -102,7 +102,7 @@ export const cataniaAirportIt: SicilyAirportPage = {
         note: "La pagina regionale: come si tiene insieme l'isola e quale scalo conviene per quale angolo.",
       },
     ],
-    footnote: "Per nessuna di queste pubblichiamo tempi di percorrenza né distanze stradali, oltre ai 4,3 km che lo scalo stesso indica per Catania. Le cifre in circolazione vengono da pianificatori che non concordano fra loro, e la costiera ad agosto non è la stessa strada di marzo. L'itinerario lo conferma l'operatore al preventivo.",
+    footnote: "L'unica distanza stradale qui sono i 4,3 km che lo scalo stesso indica per Catania. Fra le destinazioni sopra, Taormina è quella con un tempo pubblicato — circa 45 minuti–un'ora, indicato come intervallo sulla sua pagina e su quella della tratta, perché i pianificatori non concordano né sulla distanza né sui tempi. Per le altre non pubblichiamo nulla: le cifre in circolazione vengono da pianificatori che si contraddicono, e la costiera ad agosto non è la stessa strada di marzo. L'itinerario lo conferma l'operatore al preventivo.",
   },
 
   ports: {

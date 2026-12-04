@@ -197,7 +197,7 @@ const en: BolognaHub = {
       {
         question: "How long does the airport transfer take?",
         answer:
-          "No journey time appears on these pages. Neither the airport nor any other source consulted publishes one for a road transfer, and the time would depend on the hour and the address in any case.",
+          "None is published for the airport-to-Bologna run, so none appears here. Neither the airport nor any other source consulted gives one for that road transfer, and the time would depend on the hour and the address in any case. Longer legs out of the airport are a separate question: the Ravenna page carries a time for its own because route planners there broadly agree, which they do not for the short run into the city.",
       },
       {
         question: "Is the Marconi Express a better option?",

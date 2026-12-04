@@ -105,21 +105,129 @@ function routeFile(urlPath, locale) {
   return join(root, "app", group, rel, "page.tsx");
 }
 
-/** Every `@/content/...` module a route file imports, resolved to disk. */
-function contentFiles(routePath) {
-  if (!existsSync(routePath)) return [];
-  const src = readFileSync(routePath, "utf8");
+/** `@/content/x` or `@/components/x` -> a file on disk, or null. */
+function resolveAlias(spec) {
+  const base = join(root, spec);
+  for (const candidate of [
+    `${base}.ts`,
+    `${base}.tsx`,
+    join(base, "index.ts"),
+    join(base, "index.tsx"),
+  ]) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+/** The braced names in an import clause, with `as` aliases reduced to the local name. */
+function bracedNames(clause) {
+  const braced = /\{([^}]*)\}/.exec(clause);
+  if (!braced) return [];
+  return braced[1]
+    .split(",")
+    .map((part) => part.trim().split(/\s+as\s+/).pop()?.trim())
+    .filter(Boolean);
+}
+
+/** Every `@/content/...` and `@/components/...` import in a file, with its names. */
+function aliasImports(src) {
   const out = [];
-  for (const m of src.matchAll(/from\s+"@\/(content\/[^"]+)"/g)) {
-    const base = join(root, m[1]);
-    for (const candidate of [`${base}.ts`, `${base}.tsx`, join(base, "index.ts")]) {
-      if (existsSync(candidate)) {
-        out.push(candidate);
-        break;
-      }
-    }
+  const re =
+    /import\s+(?:type\s+)?([\s\S]*?)\s+from\s+"@\/((?:content|components)\/[^"]+)"/g;
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    out.push({ names: bracedNames(m[1]), spec: m[2] });
   }
   return out;
+}
+
+/**
+ * A barrel re-exports a whole cluster, so dating a page by the barrel dates
+ * it by every page in that cluster — which in practice meant it never moved
+ * for the one page that changed. So when an import lands on an `index.ts`,
+ * the symbols actually asked for are traced to the files that define them:
+ * `taorminaPage` in `content/sicily/index.ts` is built from `taorminaEn` and
+ * `taorminaIt`, which come from `./taormina-en` and `./taormina-it`.
+ *
+ * Returns the barrel itself when a symbol cannot be traced, because a date
+ * from the cluster is still better than no date at all.
+ */
+function barrelTargets(barrelPath, names) {
+  const src = readFileSync(barrelPath, "utf8");
+  const dir = dirname(barrelPath);
+
+  /** local identifier -> the relative module it came from */
+  const origin = new Map();
+  const importRe = /import\s+(?:type\s+)?([^;]*?)\s+from\s+"(\.[^"]+)"/g;
+  let im;
+  while ((im = importRe.exec(src)) !== null) {
+    for (const name of bracedNames(im[1])) origin.set(name, im[2]);
+  }
+
+  // Composed from regex literals via `.source` rather than written as escaped
+  // strings. A literal takes one backslash per escape, which is exactly what
+  // `.source` hands back, so there is no second level of escaping to get
+  // wrong. Built as a template literal instead, `\s` quietly becomes `s`
+  // and every one of these patterns stops matching anything.
+  const DECL_HEAD = /export\s+const\s+/.source;
+  const DECL_TAIL = /\b[^=]*=\s*\{([^;]*?)\};/.source;
+  const RX_HEAD = /export\s*\{[^}]*\b/.source;
+  const RX_TAIL = /\b[^}]*\}\s*from\s*"(\.[^"]+)"/.source;
+
+  const found = new Set();
+  for (const name of names) {
+    const decl = new RegExp(DECL_HEAD + name + DECL_TAIL).exec(src);
+    const direct = new RegExp(RX_HEAD + name + RX_TAIL).exec(src);
+
+    const specs = new Set();
+    if (direct) specs.add(direct[1]);
+    if (decl) {
+      for (const ident of decl[1].matchAll(/[A-Za-z_$][A-Za-z0-9_$]*/g)) {
+        const from = origin.get(ident[0]);
+        if (from) specs.add(from);
+      }
+    }
+    for (const spec of specs) {
+      const rel = join(dir, spec).slice(root.length + 1).split("\\").join("/");
+      const abs = resolveAlias(rel);
+      if (abs) found.add(abs);
+    }
+  }
+
+  return found.size ? [...found] : [barrelPath];
+}
+
+/**
+ * The content modules that actually render this page.
+ *
+ * Only the route file's own `@/content/...` imports, and deliberately NOT
+ * the components it renders. Following components reaches `components/site`
+ * and through it `content/page-names.ts` and `content/photos.ts`, which
+ * nearly every page imports — so one edit to shared chrome would restamp
+ * all 222 URLs as freshly modified. A sitemap where everything changed at
+ * once is the same uninformative signal as a sitemap where nothing has a
+ * date, which is the problem this file exists to fix.
+ *
+ * The known cost: a shared content module imported only by a component,
+ * such as `content/fleet.ts`, does not move any page's date on its own. A
+ * page whose own content file changed in the same commit still moves.
+ */
+function contentFiles(routePath) {
+  if (!existsSync(routePath)) return [];
+
+  const out = new Set();
+  for (const { names, spec } of aliasImports(readFileSync(routePath, "utf8"))) {
+    if (!spec.startsWith("content/")) continue;
+    const resolved = resolveAlias(spec);
+    if (!resolved) continue;
+
+    if (/[\\/]index\.tsx?$/.test(resolved) && names.length) {
+      for (const target of barrelTargets(resolved, names)) out.add(target);
+    } else {
+      out.add(resolved);
+    }
+  }
+  return [...out];
 }
 
 function lastCommitDate(files) {
