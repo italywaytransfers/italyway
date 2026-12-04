@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
+import { Clarity } from "@/components/site/clarity";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { StickyQuoteCta } from "@/components/site/sticky-quote-cta";
@@ -63,6 +64,9 @@ export default function EnglishLayout({
             rendered — see the component for what that can and cannot
             mean for a wa.me link. */}
         <WhatsAppButton label={chrome.whatsappLabel} />
+        {/* Public pages only. Never mounted in app/(crm)/layout.tsx — see
+            the component for why the CRM stays unrecorded. */}
+        <Clarity />
       </body>
     </html>
   );
